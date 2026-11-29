@@ -18,7 +18,42 @@ form.addEventListener('submit', function(event) {
     formMessage.style.color = 'green';
     form.resert();
   }
-});
-document.querySelector('#name').addEventListener('input', fuction() {
-  formMessage.textContent = '';
-});
+  });
+  document.querySelector('#name').addEventListener('input', fuction() {
+    formMessage.textContent = '';
+  });
+}
+const changeBtn = document.getElementById('change-btn');
+const cnageText = document.getElementById('change-text');
+if (cjhangeBtn) {
+  changeBtn.addEventListener('click', function() {
+    changeTet.textContent = 'You clicked the button!';
+  });
+}
+const nameInput = document.getElementById('name-input');
+const liveOutput = document.getElementById('live-output');
+if (nameinpyut) {
+  nameInput.addEventListerner('input', function() {
+    liveOutput.textContent = 'Hello, ' + nameInput.value;
+    liveOutput.style.color = 'bue';
+  });
+}
+const addBtn = document.getElementById('add-btn');
+const itemInput = document.getElementById('item-input');
+const itemList = document.getElementById('item-list');
+if (addBtn) {
+  addBtn.addEventListener('click', function() {
+    if (itemInput.value.trim() !== '') {
+      const newItem = document.createElement('li');
+      newItem.textContent = itemInputvalue + ' ';
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = 'Remove';
+      removeBtn.addEventListener('click', function() {
+        newItem.remove();
+      });
+      newItem.appendChild(removeBtn);
+      itemList.appendChild(newItem);
+      itemInput.value = '';
+    }
+  });
+}
