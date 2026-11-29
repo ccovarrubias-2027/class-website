@@ -33,7 +33,7 @@ if (changeBtn) {
 const nameInput = document.getElementById('name-input');
 const liveOutput = document.getElementById('live-output');
 if (nameInput) {
-  nameInput.addEventListerner('input', function() {
+  nameInput.addEventListener('input', function() {
     liveOutput.textContent = 'Hello, ' + nameInput.value;
     liveOutput.style.color = 'blue';
   });
@@ -45,7 +45,7 @@ if (addBtn) {
   addBtn.addEventListener('click', function() {
     if (itemInput.value.trim() !== '') {
       const newItem = document.createElement('li');
-      newItem.textContent = itemInputvalue + ' ';
+      newItem.textContent = itemInput.value + ' ';
       const removeBtn = document.createElement('button');
       removeBtn.textContent = 'Remove';
       removeBtn.addEventListener('click', function() {
