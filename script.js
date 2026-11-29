@@ -1,41 +1,41 @@
 const form = document.querySelector('#contact-form');
-const formMessage = document.querySelcetor('#form-message');
-
-form.addEventListener('submit', function(event) {
-  event.preventDefault();
-  const name = document.querySelector('#name').value.trim();
-  const email = document.querySelector('#email').value.trim();
-  const subject = document.querySelector('#subject').value.trim();
-  const message = document.querySelector('#message').value.trim();
-  If (name === '' || email === '' || subject === '' || message === '') {
-    formMessage.textContent = 'Please fill in all fields.'; 
-    formMessage.style.color = 'red';
-  } else if (!email.includes('@')) {
-    formMessage.textContent = 'Please enter a valid email address.';
-    formMessage.style.color = 'red';
-  } else {
-    formMessage.textContent = 'Thanks, ' + name+ '! Your message was sent.';
-    formMessage.style.color = 'green';
-    form.resert();
-  }
+const formMessage = document.querySelector('#form-message');
+if (form) {
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const name = document.querySelector('#name').value.trim();
+    const email = document.querySelector('#email').value.trim();
+    const subject = document.querySelector('#subject').value.trim();
+    const message = document.querySelector('#message').value.trim();
+    if (name === '' || email === '' || subject === '' || message === '') {
+      formMessage.textContent = 'Please fill in all fields.'; 
+      formMessage.style.color = 'red';
+    } else if (!email.includes('@')) {
+      formMessage.textContent = 'Please enter a valid email address.';
+      formMessage.style.color = 'red';
+    } else {
+      formMessage.textContent = 'Thanks, ' + name + '! Your message was sent.';
+      formMessage.style.color = 'green';
+      form.reset();
+    }
   });
-  document.querySelector('#name').addEventListener('input', fuction() {
+  document.querySelector('#name').addEventListener('input', function() {
     formMessage.textContent = '';
   });
 }
 const changeBtn = document.getElementById('change-btn');
-const cnageText = document.getElementById('change-text');
-if (cjhangeBtn) {
+const changeText = document.getElementById('change-text');
+if (changeBtn) {
   changeBtn.addEventListener('click', function() {
-    changeTet.textContent = 'You clicked the button!';
+    changeText.textContent = 'You clicked the button!';
   });
 }
 const nameInput = document.getElementById('name-input');
 const liveOutput = document.getElementById('live-output');
-if (nameinpyut) {
+if (nameInput) {
   nameInput.addEventListerner('input', function() {
     liveOutput.textContent = 'Hello, ' + nameInput.value;
-    liveOutput.style.color = 'bue';
+    liveOutput.style.color = 'blue';
   });
 }
 const addBtn = document.getElementById('add-btn');
