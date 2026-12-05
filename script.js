@@ -22,6 +22,15 @@ if (form) {
   document.querySelector('#name').addEventListener('input', function() {
     formMessage.textContent = '';
   });
+  document.querySelector('#email').addEventListener('input', function() {
+    formMessage.textContent = '';
+  });
+  document.querySelector('#subject').addEventListener('input', function() {
+    formMessage.textContent = '';
+  });
+  document.querySelector('#message').addEventListener('input', function() {
+    formMessage.textContent = '';
+  });
 }
 const changeBtn = document.getElementById('change-btn');
 const changeText = document.getElementById('change-text');
@@ -56,4 +65,29 @@ if (addBtn) {
       itemInput.value = '';
     }
   });
+}
+const apiREsult = document.getElementById('api-result');
+if (apiREsult) {
+  fetch('https://jsonplaceholder.typicode.com/postss')
+    .then(function(response) {
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      return response.json();
+    })
+    .then(function(data) {
+      const firstThree = data.slice(0, 3);
+      apiResult.textContent = '';
+    firstThree.forEach(function(post) {
+      const title = document.createElement('h3');
+      title.textContent = post.title;
+      const body = document.createElement('p');
+      body.textContent = post.body;
+      apiResult.appendChild(title);
+      apiResult.appendChild(body);
+    });
+    })
+    .catch(function() {
+    apiResult.textContent = 'Could not load data. Please try again later.';
+    });
 }
