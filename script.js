@@ -1,5 +1,9 @@
 const form = document.querySelector('#contact-form');
 const formMessage = document.querySelector('#form-message');
+const nameError = document.querySelector('#name-error');
+const emailError = document.querySelector('#email-error');
+const subjectError = document.querySelector('#subject-error');
+const messageError = document.querySelector('#message-error');
 if (form) {
   form.addEventListener('submit', function(event) {
     event.preventDefault();
@@ -8,28 +12,60 @@ if (form) {
     const subject = document.querySelector('#subject').value.trim();
     const message = document.querySelector('#message').value.trim();
     if (name === '' || email === '' || subject === '' || message === '') {
-      formMessage.textContent = 'Please fill in all fields.'; 
+      formMessage.textContent = 'Please fill in all fields.';
+      if (name === '') {
+        nameError.textContent = 'Please enter your name.';
+      } else {
+        nameError.textContent = '';
+      }
+      if (email === '') {
+        emailError.textContent = 'Please enter your email.';
+      } else {
+        emailError.textContent = '';
+      }
+      if (subject === '') {
+        subjectError.textContent = 'Please enter a subject.';
+      } else {
+        subjectError.textContent = '';
+      }
+      if (message === '') {
+        messageError.textContent = 'Please enter a message.';
+      } else {
+        messageError.textContent = '';
+      }
       formMessage.style.color = 'red';
     } else if (!email.includes('@')) {
       formMessage.textContent = 'Please enter a valid email address.';
       formMessage.style.color = 'red';
+      emailError.textContent = 'Please enter a valid email address.';
+      nameError.textContent = '';
+      subjectError.textContent = '';
+      messageError.textContent = '';
     } else {
       formMessage.textContent = 'Thanks, ' + name + '! Your message was sent.';
       formMessage.style.color = 'green';
+      nameError.textContent = '';
+      emailError.textContent = '';
+      subjectError.textContent = '';
+      messageError.textContent = '';
       form.reset();
     }
   });
   document.querySelector('#name').addEventListener('input', function() {
     formMessage.textContent = '';
+    nameError.textContent = '';
   });
   document.querySelector('#email').addEventListener('input', function() {
     formMessage.textContent = '';
+    emailError.textContent = '';
   });
   document.querySelector('#subject').addEventListener('input', function() {
     formMessage.textContent = '';
+    subjectError.textContent = '';
   });
   document.querySelector('#message').addEventListener('input', function() {
     formMessage.textContent = '';
+    messageError.textContent = '';
   });
 }
 const changeBtn = document.getElementById('change-btn');

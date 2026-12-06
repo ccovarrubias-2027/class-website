@@ -5,7 +5,7 @@ body {
   margin: auto;
   padding: 5px;
   font-family: "Poppins", sans-serif;
-  background-color: aquamarine;
+  background-color: #D6EAf8;
   color-scheme: inherit;
 }
 
@@ -56,7 +56,7 @@ body {
 }
 
 #page-title {
-  color: blue;
+  color: #7B4B9A;
   margin-top: 20px;
   margin-left: 50px;
   border-top: 3px solid;
@@ -115,4 +115,8 @@ h3 {
   .reasons-grid {
     grid-template-columns: 1fr; 
   }
+}
+.field-error{
+  color: red;
+  margin-top: 5px;
 }
