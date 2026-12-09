@@ -295,3 +295,28 @@ a:focus-visible, button:focus-visible {
   from { transform: scale(0.7); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
+section:nth-of-type(3) ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content:center;
+  gap: 16px;
+}
+section:nth-of-type(3) li {
+  margin: 0;
+  padding: 12px 24px;
+  border:2px solid var(--soft-pink);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--soft-pink), var(--pale-blue));
+  box-shadow: 0 8px 24px rgba(123, 75, 154, 0.18);
+  font-weight: 700;
+  text-align: center;
+}
+#change-btn {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  background: linear-gradient(90deg, var(--soft-pink), var(--pale-blue));
+  color: var(--dark-wisteria);
+  border: 2px solid var(--soft-pink);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(123, 75, 154, 0.18);
+}
