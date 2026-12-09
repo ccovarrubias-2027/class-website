@@ -48,7 +48,8 @@ h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 8px; }
 .nav-links a {
   display: block;
   padding: 8px 16px;
-  border: 2px solid var(--dark-wisteria);
+  border: none;
+  box-shadow: 0 4px 16px rgba(255, 209, 220, 0.9), 0 4px 16px rgba(173, 216, 230, 0.7);
   background: linear-gradient(90deg, var(--soft-pink), var(--pale-blue));
   border-radius: 999px;
   font-weight: 700;
@@ -304,10 +305,10 @@ section:nth-of-type(3) ul {
 section:nth-of-type(3) li {
   margin: 0;
   padding: 12px 24px;
-  border:2px solid var(--soft-pink);
+  border:none;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--soft-pink), var(--pale-blue));
-  box-shadow: 0 8px 24px rgba(123, 75, 154, 0.18);
+  box-shadow: 0 4px 16px rgba(123, 75, 154, 0.18);
   font-weight: 700;
   text-align: center;
 }
@@ -316,7 +317,7 @@ section:nth-of-type(3) li {
   font-size: 0.9rem;
   background: linear-gradient(90deg, var(--soft-pink), var(--pale-blue));
   color: var(--dark-wisteria);
-  border: 2px solid var(--soft-pink);
+  border: none;
   border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(123, 75, 154, 0.18);
+  box-shadow: 0 4px 16px rgba(255, 209, 220, 0.9), 0 4px 16px rgba(173, 216, 230, 0.7);
 }
