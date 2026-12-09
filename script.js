@@ -69,42 +69,21 @@ if (form) {
   });
 }
 const changeBtn = document.getElementById('change-btn');
-const changeText = document.getElementById('change-text');
+const pictureGallery = document.getElementById('picture-gallery');
 if (changeBtn) {
   changeBtn.addEventListener('click', function() {
-    changeText.textContent = 'You clicked the button!';
-  });
-}
-const nameInput = document.getElementById('name-input');
-const liveOutput = document.getElementById('live-output');
-if (nameInput) {
-  nameInput.addEventListener('input', function() {
-    liveOutput.textContent = 'Hello, ' + nameInput.value;
-    liveOutput.style.color = 'blue';
-  });
-}
-const addBtn = document.getElementById('add-btn');
-const itemInput = document.getElementById('item-input');
-const itemList = document.getElementById('item-list');
-if (addBtn) {
-  addBtn.addEventListener('click', function() {
-    if (itemInput.value.trim() !== '') {
-      const newItem = document.createElement('li');
-      newItem.textContent = itemInput.value + ' ';
-      const removeBtn = document.createElement('button');
-      removeBtn.textContent = 'Remove';
-      removeBtn.addEventListener('click', function() {
-        newItem.remove();
-      });
-      newItem.appendChild(removeBtn);
-      itemList.appendChild(newItem);
-      itemInput.value = '';
+    if (pictureGallery.hidden) {
+      pictureGallery.hidden = false;
+      changeBtn.textContent = 'Show Less Pictures';
+    } else {
+      pictureGallery.hidden = true;
+      changeBtn.textContent = 'Show More Pictures';
     }
   });
 }
-const apiREsult = document.getElementById('api-result');
-if (apiREsult) {
-  fetch('https://jsonplaceholder.typicode.com/postss')
+const apiResult = document.getElementById('api-result');
+if (apiResult) {
+  fetch('https://jsonplaceholder.typicode.com/posts')
     .then(function(response) {
       if (!response.ok) {
         throw new Error('Network response was not ok');
