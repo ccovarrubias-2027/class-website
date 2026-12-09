@@ -320,4 +320,6 @@ section:nth-of-type(3) li {
   border: none;
   border-radius: 999px;
   box-shadow: 0 4px 16px rgba(255, 209, 220, 0.9), 0 4px 16px rgba(173, 216, 230, 0.7);
+  display: block;
+  width: fit-content;
 }
